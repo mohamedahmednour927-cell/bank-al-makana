@@ -1,0 +1,20 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<h2>تأكيد التحويل</h2>
+
+<p>حتحول: <b>{{ amount }} جنيه</b></p>
+<p>إلى: <b>{{ receiver.user.username }}</b></p>
+<p>رقم الحساب: <b>{{ account_number }}</b></p>
+
+<form method="post">
+  {% csrf_token %}
+  <!-- بيانات مخفية عشان نكمل بيها التحويل -->
+  <input type="hidden" name="account_number" value="{{ account_number }}">
+  <input type="hidden" name="amount" value="{{ amount }}">
+  <input type="hidden" name="confirm" value="yes">
+  <p>الرقم السري: <input name="pin" maxlength="4" inputmode="numeric" required></p>
+  <button type="submit">تأكيد التحويل</button>
+</form>
+
+<a class="btn" href="{% url 'transfer' %}">إلغاء</a>
+{% endblock %}

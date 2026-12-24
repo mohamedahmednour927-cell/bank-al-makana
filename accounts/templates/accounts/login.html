@@ -1,0 +1,13 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<div dir="rtl" style="text-align: right;">
+    <h2>تسجيل الدخول</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">دخول</button>
+    </form>
+    <p>ما عندك حساب؟ <a href="{% url 'register' %}">اعمل حساب جديد</a></p>
+</div>
+
+{% endblock %}

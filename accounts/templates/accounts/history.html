@@ -1,0 +1,25 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<h2>كشف الحساب</h2>
+
+<!-- لو في تحويلات، اعرضها واحدة واحدة -->
+{% for t in transactions %}
+  <hr>
+  <p><a href="{% url 'receipt' t.id %}">التاريخ: {{ t.created_at }} - اضغط لعرض الإيصال</a></p>
+
+  <!-- لو أنا المرسل، المبلغ طالع مني -->
+  {% if t.sender == account %}
+    <p>حولت {{ t.amount }} جنيه إلى {{ t.receiver.account_number }}</p>
+  <!-- لو أنا المستلم، المبلغ جاني -->
+  {% else %}
+    <p>استلمت {{ t.amount }} جنيه من {{ t.sender.account_number }}</p>
+  {% endif %}
+
+<!-- لو ما في أي تحويلة -->
+{% empty %}
+  <p>لسع ما عندك تحويلات</p>
+{% endfor %}
+
+<a href="{% url 'dashboard' %}">رجوع</a>
+
+{% endblock %}

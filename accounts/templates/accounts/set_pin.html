@@ -1,0 +1,16 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<h2>ضبط الرقم السري</h2>
+
+{% for message in messages %}
+  <p>{{ message }}</p>
+{% endfor %}
+
+<form method="post">
+  {% csrf_token %}
+  <p>الرقم السري (4 أرقام): <input name="pin" maxlength="4" inputmode="numeric" required></p>
+  <button type="submit">حفظ</button>
+</form>
+
+<a class="btn" href="{% url 'dashboard' %}">رجوع</a>
+{% endblock %}

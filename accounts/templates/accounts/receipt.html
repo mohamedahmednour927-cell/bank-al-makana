@@ -1,0 +1,19 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<h2>إيصال تحويل ✅</h2>
+
+<p>رقم العملية: <b>{{ t.id }}</b></p>
+<p>التاريخ: {{ t.created_at }}</p>
+<p>من: {{ t.sender.user.username }} - {{ t.sender.account_number }}</p>
+<p>إلى: {{ t.receiver.user.username }} - {{ t.receiver.account_number }}</p>
+<p>المبلغ: <b>{{ t.amount }} جنيه</b></p>
+
+{% if t.sender == account %}
+  <p>الحالة: تم الخصم من حسابك</p>
+{% else %}
+  <p>الحالة: تم الاستلام في حسابك</p>
+{% endif %}
+
+<a class="btn" href="{% url 'dashboard' %}">الرئيسية</a>
+<a class="btn" href="{% url 'history' %}">كشف الحساب</a>
+{% endblock %}

@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+{% load static %}
+<link rel="manifest" href="{% static 'manifest.json' %}">
+<link rel="apple-touch-icon" href="{% static 'icons/icon-512.png' %}">
+<meta name="theme-color" content="#8B0000">
+  <meta charset="UTF-8">
+  <!-- عشان الشكل يظبط في التلفون -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بنك المكنة</title>
+  <style>
+    /* شكل الصفحة العام */
+    body { font-family: Arial; background: #f2f2f2; margin: 0; }
+    /* الشريط الأحمر الفوق */
+    .header { background: #c1272d; color: white; padding: 18px; text-align: center; font-size: 22px; font-weight: bold; }
+    /* الصندوق الأبيض في النص */
+    .card { background: white; max-width: 420px; margin: 25px auto; padding: 20px; border-radius: 14px; }
+    /* شكل الأزرار */
+    button, .btn { display: block; width: 100%; background: #c1272d; color: white; border: 0; padding: 13px; border-radius: 9px; text-align: center; text-decoration: none; margin-top: 12px; font-size: 16px; box-sizing: border-box; }
+    /* شكل خانات الكتابة */
+    input { width: 100%; padding: 11px; margin-top: 6px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+    /* صندوق الرصيد */
+    .balance { background: #fff1f1; padding: 16px; border-radius: 12px; text-align: center; }
+    .balance b { font-size: 28px; color: #c1272d; }
+  </style>
+
+</head>
+<body>
+  <div class="header">بنك المكنة</div>
+  <div class="card">
+    <!-- هنا بيجي محتوى كل صفحة -->
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
